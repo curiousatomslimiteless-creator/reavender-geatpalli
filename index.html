@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reavender's PlayCrate | Cricket & Kho Kho World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* minor touch optimisation, text still selectable but fine */
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+            font-family: 'Poppins', 'Segoe UI', 'Comic Neue', system-ui, -apple-system, 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* main crate container = stunning card */
+        .crate-app {
+            max-width: 580px;
+            width: 100%;
+            background: #fef9e8;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,245,215,0.6) 2%, transparent 2.5%),
+                              radial-gradient(circle at 85% 70%, rgba(218,165,32,0.1) 3%, transparent 3%);
+            background-size: 28px 28px, 40px 40px;
+            border-radius: 72px 72px 80px 80px;
+            box-shadow: 0 30px 35px -15px rgba(0,0,0,0.5), inset 0 1px 4px rgba(255,255,200,0.8);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+            backdrop-filter: blur(0px);
+            border: 3px solid #ffcd7e;
+        }
+
+        /* header wadespet proslan vibe */
+        .crate-header {
+            background: #ffb347;
+            background: linear-gradient(135deg, #ffb347, #ff8c1a);
+            padding: 22px 24px 18px 24px;
+            text-align: center;
+            border-bottom: 5px solid #e07c1f;
+            position: relative;
+        }
+
+        .crate-header h1 {
+            font-size: 2.1rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            color: #2e241f;
+            text-shadow: 3px 3px 0 #ffdd99;
+            word-break: keep-all;
+            display: inline-block;
+            background: #fff2df80;
+            padding: 0 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        .proslan-badge {
+            background: #2c1a0c;
+            display: inline-block;
+            padding: 5px 18px;
+            margin-top: 12px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #ffe5b4;
+            letter-spacing: 1px;
+            box-shadow: inset 0 -1px 0 #916e3e, 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* student profile hero */
+        .student-hero {
+            background: #fff5e6;
+            margin: 20px 24px 12px 24px;
+            border-radius: 56px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1), inset 0 1px 0 white;
+            border: 1px solid #ffdd99;
+        }
+
+        .avatar {
+            background: linear-gradient(145deg, #f8ce7c, #e0a23b);
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #3b2a1f;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+            border: 3px solid #ffedb0;
+            transition: all 0.2s;
+        }
+
+        .student-info {
+            text-align: left;
+            background: #fffbf0;
+            padding: 10px 18px;
+            border-radius: 48px;
+            flex: 1;
+            min-width: 170px;
+        }
+
+        .student-info h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #3c2a1f;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .student-info p {
+            font-weight: 600;
+            color: #b45f1b;
+            background: #ffefcf;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .class-tag {
+            background: #2e7d32;
+            color: white;
+            font-weight: bold;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 1rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* GAME SELECTOR CRATE */
+        .game-selector {
+            background: #f7e9d7;
+            margin: 12px 24px;
+            border-radius: 64px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-around;
+            gap: 16px;
+            flex-wrap: wrap;
+            border: 2px solid #ecc48b;
+        }
+
+        .game-btn {
+            background: #ffefcf;
+            border: none;
+            font-family: inherit;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 12px 22px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            color: #543a1f;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .game-btn span:first-child {
+            font-size: 1.7rem;
+        }
+
+        .game-btn.active {
+            background: #ffb347;
+            color: #2b1d0e;
+            box-shadow: 0 6px 0 #b4621a;
+            transform: translateY(-2px);
+            border: 1px solid #ffdd99;
+        }
+
+        .game-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Game Arena (dynamic play zone) */
+        .game-arena {
+            background: #e9dbc9;
+            margin: 12px 24px 24px 24px;
+            border-radius: 58px;
+            padding: 20px 18px;
+            box-shadow: inset 0 0 0 3px #fff2e0, inset 0 0 0 8px #dbbc87, 0 12px 20px rgba(0,0,0,0.2);
+            transition: background 0.2s;
+        }
+
+        .arena-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: #fae6c3;
+            display: inline-block;
+            padding: 5px 24px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            color: #835d2c;
+        }
+
+        .action-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .score-display {
+            background: #2f241b;
+            border-radius: 48px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            color: #ffefcf;
+            gap: 10px;
+        }
+
+        .score-box {
+            background: #1f1a14;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .run-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cricket-btn, .kho-btn, .special-action {
+            background: #ffe2b5;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 12px 22px;
+            border-radius: 60px;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+            color: #3a2c1e;
+        }
+
+        .cricket-btn:active, .kho-btn:active, .special-action:active {
+            transform: scale(0.96);
+        }
+
+        .reset-btn {
+            background: #c97e2c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            margin-top: 8px;
+            box-shadow: 0 2px 6px black;
+        }
+
+        .message-box {
+            background: #fff0db;
+            padding: 14px;
+            border-radius: 36px;
+            text-align: center;
+            font-weight: 600;
+            color: #7b4a1a;
+            font-size: 1rem;
+            border-left: 8px solid #ffa62e;
+            margin-top: 12px;
+        }
+
+        .kho-special {
+            background: #f3bc6e;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px 12px 22px;
+            background: #e2cfb0;
+            font-size: 0.75rem;
+            color: #684e28;
+            font-weight: 500;
+            border-top: 1px solid #ffdfaa;
+        }
+
+        @media (max-width: 500px) {
+            .game-btn {
+                font-size: 1rem;
+                padding: 8px 14px;
+            }
+            .student-info h2 {
+                font-size: 1.5rem;
+            }
+            .avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 2.5rem;
+            }
+            .crate-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="crate-app">
+    <div class="crate-header">
+        <h1>⚡ CRATE · WADESPET ⚡</h1>
+        <div class="proslan-badge">🏆 PROSLAN edition 🏆</div>
+    </div>
+
+    <div class="student-hero">
+        <div class="avatar">🏅</div>
+        <div class="student-info">
+            <h2>Reavender 🌟</h2>
+            <p>🎒 3rd Class • All-Rounder</p>
+            <div class="class-tag">🏏 CRICKET  🏃‍♂️ KHO-KHO</div>
+        </div>
+    </div>
+
+    <div class="game-selector">
+        <button class="game-btn" data-game="cricket" id="cricketBtn">
+            <span>🏏</span> <span>CRICKET</span>
+        </button>
+        <button class="game-btn" data-game="kho" id="khoBtn">
+            <span>🏃‍♂️</span> <span>KHO-KHO</span>
+        </button>
+    </div>
+
+    <!-- dynamic arena -->
+    <div class="game-arena" id="gameArena">
+        <div class="arena-title" id="arenaTitle">🏏 CRICKET ZONE</div>
+        <div class="action-panel" id="actionPanel">
+            <!-- filled by js -->
+        </div>
+        <div class="message-box" id="globalMessage">
+            💪 Hello Reavender! Choose a game and start playing!
+        </div>
+    </div>
+    <footer>
+        ⚡ CRATE WADESPET PROSLAN • made for Reavender (class 3) • cricket & kho kho champion ⚡
+    </footer>
+</div>
+
+<script>
+    // ----- GAME STATE -----
+    let activeGame = "cricket";   // "cricket" or "kho"
+    
+    // Cricket stats
+    let cricketRuns = 0;
+    let cricketWickets = 0;
+    let cricketBalls = 0;
+    
+    // Kho Kho stats (points / touches / chases)
+    let khoPoints = 0;
+    let khoDefends = 0;   // successful defends (or chaser points)
+    let khoActive = false;
+    
+    // UI Elements
+    const cricketBtn = document.getElementById('cricketBtn');
+    const khoBtn = document.getElementById('khoBtn');
+    const arenaTitle = document.getElementById('arenaTitle');
+    const actionPanel = document.getElementById('actionPanel');
+    const globalMsgDiv = document.getElementById('globalMessage');
+
+    // helper to show cute messages
+    function setMessage(msg, isError = false) {
+        globalMsgDiv.innerHTML = isError ? `⚠️ ${msg}` : `🎉 ${msg}`;
+        setTimeout(() => {
+            if (globalMsgDiv.innerHTML.includes(msg)) {
+                // keep fresh but not remove instantly, but reset after 3 sec if not overwritten
+                if(globalMsgDiv.innerHTML === `🎉 ${msg}` || globalMsgDiv.innerHTML === `⚠️ ${msg}`) {
+                    setTimeout(() => {
+                        if(globalMsgDiv.innerHTML === `🎉 ${msg}` || globalMsgDiv.innerHTML === `⚠️ ${msg}`) {
+                            globalMsgDiv.innerHTML = `✨ Ready to play, superstar! ✨`;
+                        }
+                    }, 2000);
+                }
+            }
+        }, 2800);
+    }
+
+    // Render dynamic UI based on activeGame
+    function renderGamePanel() {
+        if (activeGame === "cricket") {
+            arenaTitle.innerHTML = "🏏 CRICKET ZONE • Bat like a pro 🏏";
+            actionPanel.innerHTML = `
+                <div class="score-display">
+                    <span>🏏 RUNS: </span><span class="score-box" id="cricketRunsSpan">${cricketRuns}</span>
+                    <span>❌ WICKETS: </span><span class="score-box" id="cricketWicketsSpan">${cricketWickets}</span>
+                    <span>⚾ BALLS: </span><span class="score-box" id="cricketBallsSpan">${cricketBalls}</span>
+                </div>
+                <div class="run-buttons">
+                    <button class="cricket-btn" data-run="0">❌ 0 run</button>
+                    <button class="cricket-btn" data-run="1">🏃 1 run</button>
+                    <button class="cricket-btn" data-run="2">🏃‍♂️ 2 runs</button>
+                    <button class="cricket-btn" data-run="4">💥 FOUR!</button>
+                    <button class="cricket-btn" data-run="6">🔥 SIX!</button>
+                    <button class="special-action" id="cricketWicketBtn">⚡ WICKET ⚡</button>
+                </div>
+                <button class="reset-btn" id="resetCricketBtn">🔄 RESALL INNINGS</button>
+                <div style="font-size:0.85rem; margin-top:8px; text-align:center;">🎯 hit runs & wickets! 🎯</div>
+            `;
+            // attach event listeners after rendering
+            attachCricketEvents();
+        } 
+        else {  // Kho Kho mode
+            arenaTitle.innerHTML = "🏃‍♂️ KHO-KHO ARENA • Chase & dodge 🎯";
+            actionPanel.innerHTML = `
+                <div class="score-display">
+                    <span>🏆 KHO POINTS: </span><span class="score-box" id="khoPointsSpan">${khoPoints}</span>
+                    <span>🛡️ DEFENDS: </span><span class="score-box" id="khoDefendsSpan">${khoDefends}</span>
+                </div>
+                <div class="kho-special">
+                    <button class="kho-btn" id="khoAttackBtn">💨 ATTACK • TAG! (+2 pts)</button>
+                    <button class="kho-btn" id="khoDefendBtn">🛡️ DEFEND • SAVE! (+1 defend)</button>
+                    <button class="special-action" id="khoSuperBtn">🌟 SUPER KHO! +5 🌟</button>
+                </div>
+                <button class="reset-btn" id="resetKhoBtn">🔄 RESET KHO MATCH</button>
+                <div style="font-size:0.8rem; margin-top: 10px; background:#fae2bd; border-radius: 30px; padding: 5px;">🐆 "Kho Kho!" - Run fast & score points</div>
+            `;
+            attachKhoEvents();
+        }
+        updateDynamicScores(); // ensure numeric fields reflect current state
+    }
+
+    // update span numbers after any change
+    function updateDynamicScores() {
+        if (activeGame === "cricket") {
+            const runsSpan = document.getElementById('cricketRunsSpan');
+            const wicketsSpan = document.getElementById('cricketWicketsSpan');
+            const ballsSpan = document.getElementById('cricketBallsSpan');
+            if (runsSpan) runsSpan.innerText = cricketRuns;
+            if (wicketsSpan) wicketsSpan.innerText = cricketWickets;
+            if (ballsSpan) ballsSpan.innerText = cricketBalls;
+        } else {
+            const ptsSpan = document.getElementById('khoPointsSpan');
+            const defSpan = document.getElementById('khoDefendsSpan');
+            if (ptsSpan) ptsSpan.innerText = khoPoints;
+            if (defSpan) defSpan.innerText = khoDefends;
+        }
+    }
+
+    // Cricket event handlers
+    function attachCricketEvents() {
+        // run buttons
+        const runBtns = document.querySelectorAll('.cricket-btn[data-run]');
+        runBtns.forEach(btn => {
+            btn.removeEventListener('click', cricketRunHandler);
+            btn.addEventListener('click', cricketRunHandler);
+        });
+        const wicketBtn = document.getElementById('cricketWicketBtn');
+        if (wicketBtn) {
+            wicketBtn.removeEventListener('click', cricketWicketHandler);
+            wicketBtn.addEventListener('click', cricketWicketHandler);
+        }
+        const resetCricket = document.getElementById('resetCricketBtn');
+        if (resetCricket) {
+            resetCricket.removeEventListener('click', resetCricketGame);
+            resetCricket.addEventListener('click', resetCricketGame);
+        }
+    }
+
+    function cricketRunHandler(e) {
+        const runValue = parseInt(e.currentTarget.getAttribute('data-run'));
+        if (isNaN(runValue)) return;
+        // wicket limit? just fun: if wickets >=10, restrict but still show message
+        if (cricketWickets >= 10) {
+            setMessage("🏏 All out! 10 wickets down! Press reset to play again!", false);
+            return;
+        }
+        cricketRuns += runValue;
+        cricketBalls++;
+        // special message for boundaries
+        if (runValue === 4) setMessage(`CRACKING FOUR! Reavender hits a beautiful boundary! +4 runs 🏏`);
+        else if (runValue === 6) setMessage(`MASSIVE SIX! Out of the park! +6 runs 🔥💪`);
+        else if (runValue === 0) setMessage(`Dot ball! Great bowling, but next shot will be bigger! 🎯`);
+        else if (runValue === 1) setMessage(`Quick single! Run hard Reavender! +1 run 🏃‍♂️`);
+        else if (runValue === 2) setMessage(`Excellent running! Two runs added! ⚡`);
+        else setMessage(`Added ${runValue} runs! Keep going champion!`);
+        
+        updateDynamicScores();
+        // check win message
+        if(cricketRuns >= 100) setMessage("💯💥 CENTURY! You're a cricket legend Reavender! 💯💥");
+    }
+
+    function cricketWicketHandler() {
+        if (cricketWickets >= 10) {
+            setMessage("Already 10 wickets! Reset to bat again.", false);
+            return;
+        }
+        cricketWickets++;
+        cricketBalls++;
+        setMessage(`❌ WICKET! That's ${cricketWickets} down. Better luck next ball! 🧢`);
+        updateDynamicScores();
+        if (cricketWickets === 10) {
+            setMessage("🏁 INNINGS FINISHED! All out! Amazing effort, reset to play more! 🏁");
+        }
+    }
+
+    function resetCricketGame() {
+        cricketRuns = 0;
+        cricketWickets = 0;
+        cricketBalls = 0;
+        updateDynamicScores();
+        setMessage("🔄 Cricket innings reset! New batting starts now! Best of luck Reavender! 🏏");
+    }
+
+    // Kho Kho specific logic
+    function attachKhoEvents() {
+        const attackBtn = document.getElementById('khoAttackBtn');
+        const defendBtn = document.getElementById('khoDefendBtn');
+        const superBtn = document.getElementById('khoSuperBtn');
+        const resetKho = document.getElementById('resetKhoBtn');
+        if (attackBtn) {
+            attackBtn.removeEventListener('click', khoAttackHandler);
+            attackBtn.addEventListener('click', khoAttackHandler);
+        }
+        if (defendBtn) {
+            defendBtn.removeEventListener('click', khoDefendHandler);
+            defendBtn.addEventListener('click', khoDefendHandler);
+        }
+        if (superBtn) {
+            superBtn.removeEventListener('click', khoSuperHandler);
+            superBtn.addEventListener('click', khoSuperHandler);
+        }
+        if (resetKho) {
+            resetKho.removeEventListener('click', resetKhoGame);
+            resetKho.addEventListener('click', resetKhoGame);
+        }
+    }
+
+    function khoAttackHandler() {
+        // successful tag = +2 points
+        khoPoints += 2;
+        setMessage("🏃‍♂️ KHO! KHO! You tagged the runner! +2 points! 🎉");
+        updateDynamicScores();
+        if (khoPoints >= 30) setMessage("🏆 KHO KHO MASTER! You crossed 30 points! Champ! 🏆");
+    }
+
+    function khoDefendHandler() {
+        khoDefends += 1;
+        // defend bonus: +1 defend point and also +1 point? actually gives defensive pride, but for fun add half? but we give point to balance
+        // but we just add defend count and make it rewarding message, since defends also matter
+        setMessage("🛡️ Excellent Defence! You saved your team from a tag! +1 defend credit! 🙌");
+        updateDynamicScores();
+    }
+
+    function khoSuperHandler() {
+        khoPoints += 5;
+        setMessage("✨✨ SUPER KHO MOVE! Reavender does a spectacular dive & gets +5 points! Crowd goes wild! ✨✨");
+        updateDynamicScores();
+        if (khoPoints >= 25) setMessage("🔥🔥 UNBELIEVABLE! You are on fire in Kho Kho! 🔥🔥");
+    }
+
+    function resetKhoGame() {
+        khoPoints = 0;
+        khoDefends = 0;
+        updateDynamicScores();
+        setMessage("🔄 Kho Kho match reset! New chase begins! Run fast, dodge smart! 🏃‍♂️");
+    }
+
+    // Switch active game and preserve state separately (different games stats independent)
+    function setActiveGame(game) {
+        if (game === activeGame) return;
+        activeGame = game;
+        // update UI active styles
+        if (game === 'cricket') {
+            cricketBtn.classList.add('active');
+            khoBtn.classList.remove('active');
+        } else {
+            khoBtn.classList.add('active');
+            cricketBtn.classList.remove('active');
+        }
+        renderGamePanel();
+        // set a friendly message about current game
+        if (game === 'cricket') {
+            setMessage("🏏 Switched to CRICKET! Time to hit sixes! 🏏");
+        } else {
+            setMessage("🏃‍♂️ Welcome to KHO KHO! Tag, defend and earn points! 🏃‍♀️");
+        }
+    }
+
+    // Event listeners for game toggles
+    cricketBtn.addEventListener('click', () => setActiveGame('cricket'));
+    khoBtn.addEventListener('click', () => setActiveGame('kho'));
+
+    // initial render
+    cricketBtn.classList.add('active');
+    renderGamePanel();
+
+    // Bonus: Add special hover effect
+    const style = document.createElement('style');
+    style.textContent = `
+        .cricket-btn:hover, .kho-btn:hover, .special-action:hover, .reset-btn:hover, .game-btn:hover {
+            filter: brightness(0.96);
+            transform: scale(0.98);
+            transition: 0.1s;
+        }
+        .game-btn.active {
+            background: #ffa52a;
+            color: #261d12;
+            box-shadow: 0 5px 0 #a85f12;
+        }
+        .score-box {
+            background: #2e251d;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // tiny confetti feeling? not needed but nice clean
+    console.log("Crate wadespet proslan ready for Reavender - class 3th champion!");
+    // Additional event: keyboard for fun? no need!
+</script>
+</body>
+</html>
